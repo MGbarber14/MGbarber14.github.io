@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest-admin.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <title>MGbarber · Panel</title>
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/admin.css?v=6" />
+  <link rel="icon" href="assets/icon-192.png" type="image/png" />
+</head>
+<body class="admin-body">
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-box">
+      <div class="logo"><img class="logo-img" src="assets/logo-mg.png?v=7" alt="MG"/><div class="logo-text"><strong>MGbarber</strong><span>Panel</span></div></div>
+      <p>Ingresá con la cuenta del barbero.</p>
+      <div class="err" id="loginError"></div>
+      <div class="grp"><label class="lab">Email</label><input class="field" type="email" id="loginEmail" value="barbermaxi791@gmail.com" autocomplete="username"/></div>
+      <div class="grp"><label class="lab">Contraseña</label><input class="field" type="password" id="loginPassword" autocomplete="current-password"/></div>
+      <button type="button" class="btn btn-primary btn-block" id="loginBtn">Entrar</button>
+    </div>
+  </div>
+  <div id="adminApp" class="shell hidden">
+    <aside class="side">
+      <div class="logo"><img class="logo-img" src="assets/logo-mg.png?v=7" alt="MG"/><div class="logo-text"><strong>MGbarber</strong><span>Panel</span></div></div>
+      <nav class="side-nav">
+        <button type="button" class="nav-btn on" data-view="turnos">Turnos</button>
+        <button type="button" class="nav-btn" data-view="calendario">Calendario</button>
+        <button type="button" class="nav-btn" data-view="cortes">Cortes</button>
+        <button type="button" class="nav-btn" data-view="clientes">Clientes</button>
+        <button type="button" class="nav-btn" data-view="servicios">Servicios</button>
+        <button type="button" class="nav-btn" data-view="sitio">Sitio web</button>
+        <button type="button" class="nav-btn" data-view="stats">Estadísticas</button>
+      </nav>
+      <button type="button" class="side-profile" id="btnProfile" title="Perfil">
+        <span class="side-avatar" id="sideAvatar">M</span>
+        <span class="side-profile-text">
+          <strong id="sideProfileName">Barbero</strong>
+          <small>Ver perfil</small>
+        </span>
+      </button>
+    </aside>
+    <main class="main">
+            <section id="view-turnos">
+        <div class="toolbar"><h1>Turnos</h1>
+          <div class="tools">
+            <span class="live"><span class="dot"></span> En vivo</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh">Actualizar</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="filter-chips" id="filterChips">
+          <button type="button" class="on" data-filter="pendiente">Pendientes <span class="n" id="nPend">0</span></button>
+          <button type="button" data-filter="hoy">Hoy <span class="n" id="nHoy">0</span></button>
+          <button type="button" data-filter="confirmado">Confirmados <span class="n" id="nConf">0</span></button>
+          <button type="button" data-filter="deuda">Deudas <span class="n" id="nDeuda">0</span></button>
+          <button type="button" data-filter="historial">Historial</button>
+          <button type="button" data-filter="todos">Todos</button>
+        </div>
+        <div class="list" id="adminApptList"></div>
+      </section>
+
+      <section id="view-calendario" class="hidden">
+        <div class="toolbar"><h1>Calendario</h1>
+          <div class="tools">
+            <button type="button" class="btn btn-ghost btn-sm" id="schWeek0">Esta semana</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="schWeek1">Próxima</button>
+            <button type="button" class="btn btn-primary btn-sm" id="schSave">Guardar</button>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">Definí qué días atendés y en qué franjas (bloques de 1 hora). El domingo queda cerrado salvo que lo actives.</p>
+        <div id="schEditor"></div>
+      </section>
+
+      <section id="view-cortes" class="hidden">
+        <div class="toolbar"><h1>Cortes</h1></div>
+        <div class="upload-box">
+          <strong>Subir corte</strong>
+          <p class="hint-up">JPG, PNG o WebP · máx. 5 MB · se muestra en el carrusel de la web</p>
+          <div class="file-row">
+            <input type="file" id="cutFile" accept="image/jpeg,image/png,image/webp,image/jpg" hidden />
+            <button type="button" class="btn btn-ghost" id="cutPick">Elegir foto</button>
+            <span class="file-name" id="cutFileName">Ningún archivo</span>
+          </div>
+          <div class="row" style="margin-top:0.65rem">
+            <input class="field" type="text" id="cutTitle" placeholder="Título (opcional)" style="flex:1;min-width:140px"/>
+            <button type="button" class="btn btn-primary" id="cutUpload">Publicar</button>
+          </div>
+          <img class="upload-preview" id="cutPreview" alt=""/>
+          <div id="cutStatus"></div>
+        </div>
+        <div class="gal-admin" id="adminGallery"></div>
+      </section>
+      <section id="view-stats" class="hidden">
+        <div class="toolbar"><h1>Estadísticas</h1></div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <p class="hint-soft">Totales desde que la página está en uso. Se actualizan en vivo.</p>
+      </section>
+      <section id="view-clientes" class="hidden">
+        <div class="toolbar">
+          <h1>Clientes</h1>
+          <p class="toolbar-sub">6 sellos = corte local gratis</p>
+        </div>
+        <div class="clients-list" id="clientsBody"></div>
+      </section>
+      <section id="view-servicios" class="hidden">
+        <div class="toolbar">
+          <h1>Servicios</h1>
+        </div>
+        <p class="svc-intro">Tocá un precio o nombre, guardá, y se actualiza en la web.</p>
+        <div id="adminServices" class="svc-list"></div>
+      </section>
+
+      <section id="view-sitio" class="hidden">
+        <div class="toolbar">
+          <h1>Sitio web</h1>
+          <div class="tools">
+            <button type="button" class="btn btn-primary btn-sm" id="siteSave">Guardar</button>
+          </div>
+        </div>
+        <p class="svc-intro">Textos e info que ve el cliente. Cambiá y guardá: se actualiza en la web al toque.</p>
+        <div class="site-form" id="siteForm">
+          <div class="site-block">
+            <h3>Sección “Todo claro”</h3>
+            <div class="grp"><label class="lab">Título</label><input class="field" id="site_section_title" /></div>
+            <div class="grp"><label class="lab">Subtítulo</label><input class="field" id="site_section_subtitle" /></div>
+          </div>
+          <div class="site-block">
+            <h3>Paso 1</h3>
+            <div class="grp"><label class="lab">Título</label><input class="field" id="site_step1_title" /></div>
+            <div class="grp"><label class="lab">Texto</label><textarea class="field site-ta" id="site_step1_text" rows="2"></textarea></div>
+          </div>
+          <div class="site-block">
+            <h3>Paso 2</h3>
+            <div class="grp"><label class="lab">Título</label><input class="field" id="site_step2_title" /></div>
+            <div class="grp"><label class="lab">Texto</label><textarea class="field site-ta" id="site_step2_text" rows="2"></textarea></div>
+          </div>
+          <div class="site-block">
+            <h3>Paso 3</h3>
+            <div class="grp"><label class="lab">Título</label><input class="field" id="site_step3_title" /></div>
+            <div class="grp"><label class="lab">Texto</label><textarea class="field site-ta" id="site_step3_text" rows="2"></textarea></div>
+          </div>
+          <div class="site-block">
+            <h3>Barra de horarios y contacto</h3>
+            <div class="site-row">
+              <div class="grp"><label class="lab">Etiqueta lun–vie</label><input class="field" id="site_hours_weekday_label" /></div>
+              <div class="grp"><label class="lab">Horario lun–vie</label><input class="field" id="site_hours_weekday_value" placeholder="14–17 · 20–22" /></div>
+            </div>
+            <div class="site-row">
+              <div class="grp"><label class="lab">Etiqueta sábado</label><input class="field" id="site_hours_saturday_label" /></div>
+              <div class="grp"><label class="lab">Horario sábado</label><input class="field" id="site_hours_saturday_value" placeholder="15–21" /></div>
+            </div>
+            <div class="site-row">
+              <div class="grp"><label class="lab">Etiqueta WhatsApp</label><input class="field" id="site_whatsapp_label" /></div>
+              <div class="grp"><label class="lab">Número (solo dígitos, con 54)</label><input class="field" id="site_whatsapp_number" placeholder="5493364540945" /></div>
+            </div>
+            <div class="grp"><label class="lab">WhatsApp como se muestra</label><input class="field" id="site_whatsapp_display" placeholder="3364 54-0945" /></div>
+            <div class="grp"><label class="lab">Subtítulo del logo (header)</label><input class="field" id="site_brand_subtitle" placeholder="San Nicolás · La Emilia" /></div>
+          </div>
+          <div class="site-block">
+            <h3>Ubicación del local (mensaje al confirmar)</h3>
+            <div class="grp"><label class="lab">Dirección</label><textarea class="field site-ta" id="site_barber_address" rows="2" placeholder="Calle, número, barrio"></textarea></div>
+            <div class="grp"><label class="lab">Link Google Maps</label><input class="field" id="site_barber_maps_url" placeholder="https://maps.google.com/?q=..." /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="siteSaveBottom">Guardar cambios</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegación principal">
+      <button type="button" class="bnav-btn on" data-view="turnos">
+        <span class="bnav-ico" aria-hidden="true">☰</span>
+        <span>Turnos</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="clientes">
+        <span class="bnav-ico" aria-hidden="true">👤</span>
+        <span>Clientes</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="cortes">
+        <span class="bnav-ico" aria-hidden="true">✂</span>
+        <span>Cortes</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="more">
+        <span class="bnav-ico" aria-hidden="true">···</span>
+        <span>Más</span>
+      </button>
+    </nav>
+    <div class="more-sheet hidden" id="moreSheet">
+      <div class="more-sheet-inner">
+        <div class="more-sheet-head">
+          <strong>Más opciones</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="closeMore">Cerrar</button>
+        </div>
+        <div class="more-grid">
+          <button type="button" class="more-item" data-view="calendario">Calendario</button>
+          <button type="button" class="more-item" data-view="servicios">Servicios</button>
+          <button type="button" class="more-item" data-view="sitio">Sitio web</button>
+          <button type="button" class="more-item" data-view="stats">Estadísticas</button>
+          <button type="button" class="more-item" data-view="profile">Perfil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="adminChatModal">
+    <div class="modal chat-modal">
+      <div class="modal-head">
+        <h2>Chat</h2>
+        <button type="button" class="modal-x" id="adminChatClose">✕</button>
+      </div>
+      <p id="adminChatMeta" class="chat-meta"></p>
+      <div class="chat">
+        <div class="chat-msgs" id="adminChatMessages"></div>
+        <div class="chat-bar">
+          <input type="text" id="adminChatInput" placeholder="Mensaje al cliente…" maxlength="1000" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="adminChatSend">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <div class="sheet-bg hidden" id="profileSheet">
+    <div class="sheet profile-sheet">
+      <div class="sheet-head">
+        <h3>Tu perfil</h3>
+        <button type="button" class="icon-btn" id="closeProfile">✕</button>
+      </div>
+      <div class="profile-body">
+        <p class="profile-line"><span>Nombre</span><strong id="profName">—</strong></p>
+        <p class="profile-line"><span>Email</span><strong id="profEmail">—</strong></p>
+        <p class="profile-line"><span>Rol</span><strong id="profRole">—</strong></p>
+        <button type="button" class="btn btn-bad btn-block" id="btnLogout">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/admin.js?v=6"></script>
+</body>
+</html>

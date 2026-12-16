@@ -1,0 +1,18 @@
+LOGO MGbarber
+=============
+- logo-mgbarber-light.jpg  → fondo blanco (imprimir, Canva, Instagram claro)
+- logo-mgbarber-dark.jpg   → fondo negro (web oscura, stories)
+- logo.svg                 → ícono header de la web
+
+Idea del logo (como Studio K):
+  barber (vertical) + monograma M/G + punto azul + mgbarber abajo
+
+BANNER / HERO (Canva)
+====================
+Recomendado:     1920 × 1080 px   (16:9)
+Alternativa:     1600 × 900 px
+Más vertical:    1080 × 1350 px   (4:5) para móvil
+
+Exportar: JPG o WebP, ideal < 400 KB
+Dejá zona izquierda un poco más libre (ahí va el título de la web)
+Guardar en el proyecto como:  assets/banner.jpg

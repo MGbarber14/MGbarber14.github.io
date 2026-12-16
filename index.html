@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0a0a0b"/>
+  <title>MGbarber · Turnos</title>
+  <link rel="stylesheet" href="css/styles.css?v=3"/>
+  <link rel="icon" href="assets/favicon.png" type="image/png"/>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo-mg.png?v=7" alt="MGbarber"/>
+        <div><strong>MGbarber</strong><span id="brandSubtitle">San Nicolás · La Emilia</span></div>
+      </a>
+      <div class="top-btns">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnMyAppts">Mis turnos</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAuth">Ingresar</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <img class="hero-banner" src="assets/banner.jpg?v=8" alt="Tu corte, sin vueltas — MGbarber" width="1920" height="1080"/>
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-xl" id="btnOpenBook">Sacar turno</button>
+        <a class="btn btn-ghost btn-xl" href="#cortes">Ver cortes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-public-stats" id="publicStats">
+    <div class="wrap">
+      <div class="public-stats-bar">
+        <div class="ps-item">
+          <strong id="psCuts">—</strong>
+          <span>cortes realizados</span>
+        </div>
+        <div class="ps-div"></div>
+        <div class="ps-item">
+          <strong id="psClients">—</strong>
+          <span>clientes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-loyalty" id="tarjeta" hidden>
+    <div class="wrap">
+      <div class="loyalty-card" id="loyaltyCard">
+        <div class="loyalty-shine" aria-hidden="true"></div>
+        <div class="loyalty-pattern" aria-hidden="true"></div>
+        <div class="loyalty-top">
+          <div class="loyalty-identity">
+            <img class="loyalty-logo" src="assets/logo-mg.png?v=7" alt="" width="40" height="40"/>
+            <div>
+              <p class="loyalty-brand">Tarjeta de fidelidad</p>
+              <h2 class="loyalty-name" id="loyaltyName">Tu tarjeta</h2>
+            </div>
+          </div>
+          <div class="loyalty-badge" id="loyaltyBadge">0 / 6</div>
+        </div>
+        <div class="loyalty-progress">
+          <div class="loyalty-progress-fill" id="loyaltyProgress"></div>
+        </div>
+        <div class="loyalty-stamps" id="loyaltyStamps" aria-label="Sellos de fidelidad"></div>
+        <div class="loyalty-footer">
+          <p class="loyalty-msg" id="loyaltyMsg">Cada corte pagado suma un sello. Al llegar a 6, el siguiente corte en local es gratis.</p>
+          <span class="loyalty-chip" id="loyaltyChip">6 → 1 gratis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Servicios</h2>
+        <p>Elegí el que necesites y sacá turno</p>
+      </div>
+      <div class="svc-grid" id="homeServices">
+        <div class="empty">Cargando…</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cortes" id="cortes">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Cortes</h2>
+        <p>Trabajos reales del local</p>
+      </div>
+      <div class="marquee" id="carousel">
+        <div class="marquee-track" id="carouselTrack"></div>
+      </div>
+      <p class="marquee-hint" id="galEmpty" hidden>Pronto vas a ver los cortes acá</p>
+    </div>
+  </section>
+
+  <section class="section section-features" id="info">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2 id="infoTitle">Todo claro</h2>
+        <p id="infoSubtitle">Cómo es sacar turno con nosotros</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 id="step1Title">1. Elegís día y hora</h3>
+          <p id="step1Text">Mirás los horarios libres y pedís el que te quede cómodo.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 id="step2Title">2. Maxi confirma</h3>
+          <p id="step2Text">Te queda pendiente hasta que el barbero acepte el turno.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-1"/><path d="M15 12V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l4-4h4a2 2 0 002-2z"/></svg>
+          </div>
+          <h3 id="step3Title">3. Chat si hace falta</h3>
+          <p id="step3Text">Domicilio o un detalle: hablan por el chat del turno.</p>
+        </article>
+      </div>
+      <div class="hours-banner">
+        <div class="hours-item">
+          <span class="hours-label" id="hoursWeekdayLabel">Lunes a viernes</span>
+          <strong id="hoursWeekdayValue">14–17 · 20–22</strong>
+        </div>
+        <div class="hours-divider"></div>
+        <div class="hours-item">
+          <span class="hours-label" id="hoursSaturdayLabel">Sábados</span>
+          <strong id="hoursSaturdayValue">15–21</strong>
+        </div>
+        <div class="hours-divider"></div>
+        <div class="hours-item">
+          <span class="hours-label" id="whatsappLabel">WhatsApp</span>
+          <strong><a id="whatsappLink" href="https://wa.me/5493364540945" target="_blank" rel="noopener">3364 54-0945</a></strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hidden section" id="mis-turnos">
+    <div class="wrap">
+      <div class="section-head"><div><h2>MIS TURNOS</h2></div></div>
+      <div class="list" id="myApptList"><div class="empty">Ingresá para ver tus turnos</div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <strong>MGbarber</strong> · <a id="footerWa" href="https://wa.me/5493364540945">3364 54-0945</a><br/>
+      <span style="display:inline-block;margin-top:0.5rem">Desarrollado por <a href="https://gamarraeric.github.io/" target="_blank" rel="noopener">Eric Gamarra</a></span>
+    </div>
+  </footer>
+
+  <div class="sticky-book">
+    <button type="button" class="btn btn-primary" id="btnOpenBookSticky">Sacar turno</button>
+  </div>
+
+  <!-- Book modal -->
+  <div class="overlay" id="bookModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Sacar turno</h2>
+        <button type="button" class="modal-x" id="bookClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="step-label">1 · Servicio</div>
+      <div class="svc-pick" id="svcPick"></div>
+      <div class="step-label">2 · Semana</div>
+      <div class="week-tabs">
+        <button type="button" class="week-tab on" data-week="0" id="week0">Esta semana</button>
+        <button type="button" class="week-tab" data-week="1" id="week1">Próxima</button>
+      </div>
+      <div class="step-label">3 · Día</div>
+      <div class="day-grid" id="dayGrid"></div>
+      <div class="step-label">4 · Horario</div>
+      <div class="slot-grid" id="slotGrid"><div class="empty" style="grid-column:1/-1">Elegí un día</div></div>
+      <div class="err" id="bookError"></div>
+      <button type="button" class="btn btn-primary btn-block" id="btnRequestAppt" style="margin-top:0.85rem">Pedir turno</button>
+      <p class="hint">Queda pendiente hasta que el barbero confirme. Necesitás cuenta.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="authModal">
+    <div class="modal">
+      <div class="modal-head"><h2 id="authTitle">Ingresar</h2>
+        <button type="button" class="modal-x" id="authClose">✕</button>
+      </div>
+      <div class="err" id="authError"></div>
+      <div id="authLoginFields">
+        <div class="grp"><label class="lab">Email</label><input class="field" type="email" id="authEmail" autocomplete="email"/></div>
+        <div class="grp"><label class="lab">Contraseña</label><input class="field" type="password" id="authPassword" autocomplete="current-password"/></div>
+      </div>
+      <div id="authRegisterFields" class="hidden">
+        <div class="auth-row">
+          <div class="grp"><label class="lab">Nombre</label><input class="field" type="text" id="authNombre" autocomplete="given-name"/></div>
+          <div class="grp"><label class="lab">Apellido</label><input class="field" type="text" id="authApellido" autocomplete="family-name"/></div>
+        </div>
+        <div class="grp"><label class="lab">Teléfono</label><input class="field" type="tel" id="authTelefono" autocomplete="tel"/></div>
+        <div class="grp"><label class="lab">Email</label><input class="field" type="email" id="authEmailReg" autocomplete="email"/></div>
+        <div class="grp"><label class="lab">Contraseña</label><input class="field" type="password" id="authPasswordReg" autocomplete="new-password"/></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="authSubmit">Ingresar</button>
+      <button type="button" class="btn btn-ghost btn-block" id="authToggle" style="margin-top:0.45rem">Crear cuenta</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="chatModal">
+    <div class="modal">
+      <div class="modal-head"><h2>Chat</h2><button type="button" class="modal-x" id="chatClose">✕</button></div>
+      <p id="chatMeta" style="color:var(--muted);font-size:0.82rem;margin-bottom:0.5rem"></p>
+      <div class="chat">
+        <div class="chat-msgs" id="chatMessages"></div>
+        <div class="chat-bar">
+          <input type="text" id="chatInput" placeholder="Mensaje…" maxlength="1000"/>
+          <button type="button" class="btn btn-primary btn-sm" id="chatSend">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb" id="lightbox"><button type="button" class="lb-x" id="lbClose">✕</button><img id="lbImg" alt=""/></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
